@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جهان نما دکوراسیون | متخصص طراحی داخلی و بازسازی</title>
+    <meta name="description" content="جهان نما با ۲۰ سال تجربه در طراحی دکوراسیون داخلی و بازسازی منازل، ارائه دهنده خدمات حرفه‌ای با قیمت مناسب در تهران و شهرستان‌ها">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .hero {
+            background: linear-gradient(rgba(26, 24, 24, 0.7), rgba(26, 24, 24, 0.7)), url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .portfolio-item {
+            transition: all 0.3s ease;
+        }
+        .portfolio-item:hover {
+            transform: scale(1.03);
+        }
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+        }
+        .scroll-to-top {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 99;
+        }
+        .filter-active {
+            background-color: #F26A21;
+            color: white;
+        }
+
+        .nav-link {
+            transition: all 0.2s ease;
+        }
+        .nav-link:hover {
+            transform: translateY(-2px);
+            color: #F26A21;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <!-- Sticky Navbar -->
+    <nav class="sticky top-0 z-50 bg-[#1A1818] text-white shadow-md">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="relative w-10 h-10">
+                        <div class="w-6 h-6 bg-[#F26A21] rounded-full absolute -left-2 -top-2 opacity-80"></div>
+                        <div class="w-3 h-3 bg-[#F26A21] transform rotate-45 absolute -right-1 -bottom-1 opacity-80"></div>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8 space-x-reverse">
+                    <a href="#" class="nav-link">خانه</a>
+                    <a href="#portfolio" class="nav-link">پروژه‌ها</a>
+                    <a href="#about" class="nav-link">درباره ما</a>
+                    <a href="#contact" class="nav-link">آدرس</a>
+                    <a href="tel:09123582029" class="nav-link">تلفن</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-white focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#1A1818] px-4 pb-4">
+            <div class="flex flex-col space-y-3">
+                <a href="#" class="hover:text-[#F26A21] transition">خانه</a>
+                <a href="#portfolio" class="hover:text-[#F26A21] transition">پروژه‌ها</a>
+                <a href="#about" class="hover:text-[#F26A21] transition">درباره ما</a>
+                <a href="#contact" class="hover:text-[#F26A21] transition">آدرس</a>
+                <a href="tel:09123582029" class="hover:text-[#F26A21] transition">تلفن</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Scroll to top button -->
+    <button onclick="topFunction()" id="scrollToTopBtn" class="scroll-to-top bg-[#F26A21] text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="hero min-h-screen flex flex-col items-center justify-center text-white py-20 px-4">
+        <div class="container mx-auto text-center">
+            <!-- Logo -->
+            <div class="mb-12">
+                <div class="bg-black p-6 rounded-lg inline-block">
+                    <h1 class="text-4xl font-bold">jahanama decoration</h1>
+                </div>
+            </div>
+            
+            <h2 class="text-3xl md:text-5xl font-bold mb-6">جهان نما؛ ۲۰ سال تجربه در دکوراسیون داخلی</h2>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto">متخصص بازسازی خانه با سلیقه شما و قیمت مناسب | بیش از ۲۰۰۰۰ پروژه موفق در تهران و شهرستان</p>
+            
+            <div class="mt-12">
+                <a href="#portfolio" class="bg-[#F26A21] hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full transition duration-300 inline-block">
+                    مشاهده نمونه کارها
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">نمونه کارهای ما</h2>
+            
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button onclick="filterSelection('all')" class="filter-btn filter-active px-4 py-2 rounded-full border border-gray-300 hover:bg-gray-100 transition">
+                    همه پروژه‌ها
+                </button>
+                <button onclick="filterSelection('kitchen')" class="filter-btn px-4 py-2 rounded-full border border-gray-300 hover:bg-gray-100 transition">
+                    آشپزخانه
+                </button>
+                <button onclick="filterSelection('living')" class="filter-btn px-4 py-2 rounded-full border border-gray-300 hover:bg-gray-100 transition">
+                    پذیرایی
+                </button>
+                <button onclick="filterSelection('bedroom')" class="filter-btn px-4 py-2 rounded-full border border-gray-300 hover:bg-gray-100 transition">
+                    اتاق خواب
+                </button>
+                <button onclick="filterSelection('store')" class="filter-btn px-4 py-2 rounded-full border border-gray-300 hover:bg-gray-100 transition">
+                    فروشگاه
+                </button>
+                <button onclick="filterSelection('renovation')" class="filter-btn px-4 py-2 rounded-full border border-gray-300 hover:bg-gray-100 transition">
+                    بازسازی کامل
+                </button>
+            </div>
+            
+            <!-- Portfolio Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="portfolio-item kitchen" onclick="openLightbox('project1')">
+                    <div class="rounded-lg overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="آشپزخانه مدرن در تهرانپارس" class="w-full h-64 object-cover">
+                        <div class="p-4 bg-white">
+                            <h3 class="font-bold text-xl mb-2">آشپزخانه مدرن</h3>
+                            <p class="text-gray-600">تهرانپارس | مساحت: ۱۲ متر | مدت اجرا: ۳ هفته</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="portfolio-item living" onclick="openLightbox('project2')">
+                    <div class="rounded-lg overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80" 
+                             alt="سالن پذیرایی کلاسیک در زعفرانیه" class="w-full h-64 object-cover">
+                        <div class="p-4 bg-white">
+                            <h3 class="font-bold text-xl mb-2">پذیرایی کلاسیک</h3>
+                            <p class="text-gray-600">زعفرانیه | مساحت: ۳۵ متر | مدت اجرا: ۶ هفته</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="portfolio-item bedroom" onclick="openLightbox('project3')">
+                    <div class="rounded-lg overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1558&q=80" 
+                             alt="اتاق خواب مدرن در شهرک غرب" class="w-full h-64 object-cover">
+                        <div class="p-4 bg-white">
+                            <h3 class="font-bold text-xl mb-2">اتاق خواب مدرن</h3>
+                            <p class="text-gray-600">شهرک غرب | مساحت: ۱۸ متر | مدت اجرا: ۲ هفته</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="portfolio-item store" onclick="openLightbox('project4')">
+                    <div class="rounded-lg overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="دکوراسیون فروشگاه لباس در مرکز خرید میلاد نور" class="w-full h-64 object-cover">
+                        <div class="p-4 bg-white">
+                            <h3 class="font-bold text-xl mb-2">فروشگاه لباس</h3>
+                            <p class="text-gray-600">مرکز خرید میلاد نور | مساحت: ۶۰ متر | مدت اجرا: ۴ هفته</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 5 -->
+                <div class="portfolio-item renovation" onclick="openLightbox('project5')">
+                    <div class="rounded-lg overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="بازسازی کامل آپارتمان در نیاوران" class="w-full h-64 object-cover">
+                        <div class="p-4 bg-white">
+                            <h3 class="font-bold text-xl mb-2">بازسازی کامل</h3>
+                            <p class="text-gray-600">نیاوران | مساحت: ۱۴۰ متر | مدت اجرا: ۱۲ هفته</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 6 -->
+                <div class="portfolio-item kitchen" onclick="openLightbox('project6')">
+                    <div class="rounded-lg overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1600566752227-967f0f7a6a65?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="آشپزخانه کلاسیک در پاسداران" class="w-full h-64 object-cover">
+                        <div class="p-4 bg-white">
+                            <h3 class="font-bold text-xl mb-2">آشپزخانه کلاسیک</h3>
+                            <p class="text-gray-600">پاسداران | مساحت: ۱۵ متر | مدت اجرا: ۴ هفته</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">درباره ما</h2>
+            
+            <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-md">
+                <p class="text-lg leading-relaxed text-justify">
+                    جهان نما با بیش از دو دهه تجربه در طراحی و اجرای پروژه‌های دکوراسیون داخلی، نماینده رسمی چندین برند معتبر خارجی بوده و همواره تلاش کرده‌ایم بهترین خدمات را متناسب با سلیقه مشتری و بودجه او ارائه دهیم. تیم متخصص ما با بهره‌گیری از آخرین تکنیک‌ها و متریال‌های روز دنیا، فضایی منحصر به فرد و مطابق با نیازهای شما خلق خواهد کرد. ما نه تنها به زیبایی، بلکه به کارایی و دوام طراحی‌هایمان افتخار می‌کنیم.
+                </p>
+                
+                <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div class="bg-[#F26A21] text-white p-4 rounded-lg">
+                        <div class="text-3xl font-bold">۲۰+</div>
+                        <div>سال تجربه</div>
+                    </div>
+                    <div class="bg-[#F26A21] text-white p-4 rounded-lg">
+                        <div class="text-3xl font-bold">۲۰۰۰۰+</div>
+                        <div>پروژه موفق</div>
+                    </div>
+                    <div class="bg-[#F26A21] text-white p-4 rounded-lg">
+                        <div class="text-3xl font-bold">۵۰+</div>
+                        <div>همکار متخصص</div>
+                    </div>
+                    <div class="bg-[#F26A21] text-white p-4 rounded-lg">
+                        <div class="text-3xl font-bold">۱۰+</div>
+                        <div>برند معتبر</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">تماس با ما</h2>
+            
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Contact Info -->
+                <div class="lg:w-1/2">
+                    <div class="bg-gray-100 p-8 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold mb-6">اطلاعات تماس</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-[#F26A21] text-white p-3 rounded-full mr-4">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">تلفن تماس</h4>
+                                    <p class="text-gray-600">۰۹۱۲۳۵۸۲۰۲۹ (محمود بنائی)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-[#F26A21] text-white p-3 rounded-full mr-4">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">آدرس دفتر</h4>
+                                    <p class="text-gray-600">خیابان شریعتی، روبروی پارک شریعتی، پلاک ۹۸، زنگ ۱</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-[#F26A21] text-white p-3 rounded-full mr-4">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">ساعات کاری</h4>
+                                    <p class="text-gray-600">شنبه تا چهارشنبه: ۹ صبح تا ۵ عصر</p>
+                                    <p class="text-gray-600">پنجشنبه: ۹ صبح تا ۱ بعدازظهر</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-bold mb-4">ما را در شبکه‌های اجتماعی دنبال کنید</h4>
+                            <div class="flex gap-4">
+                                <a href="#" class="bg-[#F26A21] text-white p-3 rounded-full w-12 h-12 flex items-center justify-center">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="bg-[#F26A21] text-white p-3 rounded-full w-12 h-12 flex items-center justify-center">
+                                    <i class="fab fa-telegram"></i>
+                                </a>
+                                <a href="#" class="bg-[#F26A21] text-white p-3 rounded-full w-12 h-12 flex items-center justify-center">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Map -->
+                    <div class="mt-8 rounded-lg overflow-hidden shadow-lg">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.86039912628!2d51.43401931527085!3d35.73013598019018!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzXCsDQzJzQ4LjUiTiA1McKwMjYnMTMuNiJF!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus" 
+                                width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="lg:w-1/2">
+                    <div class="bg-gray-100 p-8 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold mb-6">فرم تماس</h3>
+                        
+                        <form id="contactForm" class="space-y-4">
+                            <div>
+                                <label for="name" class="block mb-2 font-medium">نام شما</label>
+                                <input type="text" id="name" name="name" required 
+                                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#F26A21]">
+                            </div>
+                            
+                            <div>
+                                <label for="phone" class="block mb-2 font-medium">شماره تماس</label>
+                                <input type="tel" id="phone" name="phone" required 
+                                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#F26A21]">
+                            </div>
+                            
+                            <div>
+                                <label for="subject" class="block mb-2 font-medium">موضوع</label>
+                                <select id="subject" name="subject" 
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#F26A21]">
+                                    <option value="consultation">مشاوره رایگان</option>
+                                    <option value="estimate">درخواست پیش‌فاکتور</option>
+                                    <option value="complaint">انتقادات و پیشنهادات</option>
+                                    <option value="other">سایر</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block mb-2 font-medium">پیام شما</label>
+                                <textarea id="message" name="message" rows="5" required 
+                                          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#F26A21]"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-[#F26A21] hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-lg transition duration-300">
+                                ارسال پیام
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1A1818] text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center">
+                        <div class="relative">
+                            <div class="w-10 h-10 bg-[#F26A21] rounded-full absolute -left-3 -top-3 opacity-80"></div>
+                            <div class="w-5 h-5 bg-[#F26A21] transform rotate-45 absolute -right-1 -bottom-1 opacity-80"></div>
+                        </div>
+                        <h2 class="text-2xl font-bold mr-3">jahanama decoration</h2>
+                    </div>
+                    <p class="mt-4 text-gray-400">متخصص طراحی داخلی و بازسازی منازل و اماکن تجاری</p>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <h3 class="text-lg font-bold mb-4">لینک‌های مفید</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#portfolio" class="hover:text-[#F26A21] transition">نمونه کارها</a></li>
+                        <li><a href="#about" class="hover:text-[#F26A21] transition">درباره ما</a></li>
+                        <li><a href="#contact" class="hover:text-[#F26A21] transition">تماس با ما</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>© ۲۰۲۵ جهان نما دکوراسیون. تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <div class="lightbox-content relative">
+            <span onclick="closeLightbox()" class="absolute -top-12 left-0 text-white text-4xl cursor-pointer">&times;</span>
+            <img id="lightboxImg" src="" class="max-w-full max-h-full">
+            <div id="lightboxCaption" class="text-white text-center mt-4 text-lg"></div>
+        </div>
+    </div>
+
+    <!-- Project Lightbox Contents -->
+    <div id="project1" style="display:none;">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+             alt="آشپزخانه مدرن در تهرانپارس">
+        <div class="caption">
+            <h3>آشپزخانه مدرن - تهرانپارس</h3>
+            <p>این پروژه شامل طراحی و اجرای کامل یک آشپزخانه مدرن با کابینت‌های های گلاس و کورین می‌باشد. متریال استفاده شده از برندهای معتبر اروپایی بوده و تمامی تجهیزات به صورت سفارشی طراحی شده‌اند.</p>
+            <ul class="mt-4 space-y-2">
+                <li><strong>مساحت:</strong> ۱۲ متر مربع</li>
+                <li><strong>مدت اجرا:</strong> ۳ هفته</li>
+                <li><strong>سال اجرا:</strong> ۱۴۰۱</li>
+                <li><strong>متریال:</strong> کابینت های گلاس، کورین، استیل ضدزنگ</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="project2" style="display:none;">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80" 
+             alt="سالن پذیرایی کلاسیک در زعفرانیه">
+        <div class="caption">
+            <h3>پذیرایی کلاسیک - زعفرانیه</h3>
+            <p>طراحی و اجرای سالن پذیرایی با سبک کلاسیک اروپایی. در این پروژه از چوب ماهون اصل، سنگ مرمر و پارچه‌های لوکس استفاده شده است. نورپردازی به صورت ترکیبی از لوستر کریستال و نورهای مخفی انجام شده است.</p>
+            <ul class="mt-4 space-y-2">
+                <li><strong>مساحت:</strong> ۳۵ متر مربع</li>
+                <li><strong>مدت اجرا:</strong> ۶ هفته</li>
+                <li><strong>سال اجرا:</strong> ۱۴۰۰</li>
+                <li><strong>متریال:</strong> چوب ماهون، سنگ مرمر، پارچه مخمل</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="project3" style="display:none;">
+        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1558&q=80" 
+             alt="اتاق خواب مدرن در شهرک غرب">
+        <div class="caption">
+            <h3>اتاق خواب مدرن - شهرک غرب</h3>
+            <p>اتاق خوابی با طراحی مینیمال و مدرن که با ترکیب چوب و فلز اجرا شده است. کمد دیواری به صورت سفارشی طراحی شده و تخت خواب با نورپردازی هوشمند مجهز شده است.</p>
+            <ul class="mt-4 space-y-2">
+                <li><strong>مساحت:</strong> ۱۸ متر مربع</li>
+                <li><strong>مدت اجرا:</strong> ۲ هفته</li>
+                <li><strong>سال اجرا:</strong> ۱۴۰۲</li>
+                <li><strong>متریال:</strong> چوب گردو، فلز براق، چرم مصنوعی</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="project4" style="display:none;">
+        <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+             alt="دکوراسیون فروشگاه لباس در مرکز خرید میلاد نور">
+        <div class="caption">
+            <h3>فروشگاه لباس - مرکز خرید میلاد نور</h3>
+            <p>طراحی و اجرای دکوراسیون داخلی یک فروشگاه لباس زنانه در مرکز خرید میلاد نور. در این پروژه از ویترین‌های شیشه‌ای ضد UV، سیستم نورپردازی حرفه‌ای و مبلمان اختصاصی استفاده شده است.</p>
+            <ul class="mt-4 space-y-2">
+                <li><strong>مساحت:</strong> ۶۰ متر مربع</li>
+                <li><strong>مدت اجرا:</strong> ۴ هفته</li>
+                <li><strong>سال اجرا:</strong> ۱۳۹۹</li>
+                <li><strong>متریال:</strong> شیشه سکوریت، چوب MDF، فلز</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="project5" style="display:none;">
+        <img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+             alt="بازسازی کامل آپارتمان در نیاوران">
+        <div class="caption">
+            <h3>بازسازی کامل - نیاوران</h3>
+            <p>بازسازی کامل یک آپارتمان ۱۴۰ متری در نیاوران شامل تغییر پلان، تعویض تاسیسات، طراحی داخلی و اجرای دکوراسیون. این پروژه با همکاری مهندسین معمار و طراحان داخلی ما به صورت کامل انجام شده است.</p>
+            <ul class="mt-4 space-y-2">
+                <li><strong>مساحت:</strong> ۱۴۰ متر مربع</li>
+                <li><strong>مدت اجرا:</strong> ۱۲ هفته</li>
+                <li><strong>سال اجرا:</strong> ۱۴۰۱</li>
+                <li><strong>خدمات:</strong> تغییر پلان، تعویض تاسیسات، طراحی داخلی، اجرای دکوراسیون</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="project6" style="display:none;">
+        <img src="https://images.unsplash.com/photo-1600566752227-967f0f7a6a65?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+             alt="آشپزخانه کلاسیک در پاسداران">
+        <div class="caption">
+            <h3>آشپزخانه کلاسیک - پاسداران</h3>
+            <p>اجرای آشپزخانه با سبک کلاسیک اروپایی در یک آپارتمان نوساز در پاسداران. در این پروژه از چوب ماهون طبیعی، سنگ گرانیت و تجهیزات با کیفیت بالا استفاده شده است.</p>
+            <ul class="mt-4 space-y-2">
+                <li><strong>مساحت:</strong> ۱۵ متر مربع</li>
+                <li><strong>مدت اجرا:</strong> ۴ هفته</li>
+                <li><strong>سال اجرا:</strong> ۱۴۰۲</li>
+                <li><strong>متریال:</strong> چوب ماهون، سنگ گرانیت، استیل ضدزنگ</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Scroll to top button
+        window.onscroll = function() {scrollFunction()};
+        
+        function scrollFunction() {
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                document.getElementById("scrollToTopBtn").style.display = "flex";
+            } else {
+                document.getElementById("scrollToTopBtn").style.display = "none";
+            }
+        }
+        
+        function topFunction() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+        
+        // Portfolio filtering
+        function filterSelection(category) {
+            const items = document.querySelectorAll('.portfolio-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => {
+                if (btn.textContent.includes(category) || category === 'all') {
+                    btn.classList.add('filter-active');
+                } else {
+                    btn.classList.remove('filter-active');
+                }
+            });
+            
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        // Lightbox functionality
+        function openLightbox(projectId) {
+            const project = document.getElementById(projectId);
+            const imgSrc = project.querySelector('img').src;
+            const caption = project.querySelector('.caption').innerHTML;
+            
+            document.getElementById('lightboxImg').src = imgSrc;
+            document.getElementById('lightboxCaption').innerHTML = caption;
+            document.getElementById('lightbox').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close lightbox when clicking outside
+        window.onclick = function(event) {
+            if (event.target === document.getElementById('lightbox')) {
+                closeLightbox();
+            }
+        }
+        
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('پیام شما با موفقیت ارسال شد. در اسرع وقت با شما تماس خواهیم گرفت.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
